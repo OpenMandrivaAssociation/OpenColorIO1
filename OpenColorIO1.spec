@@ -19,11 +19,10 @@ Patch0:		OpenColorIO-1.1.0-compile.patch
 
 BuildRequires:	boost-devel
 BuildRequires:	cmake ninja
-BuildRequires:	pkgconfig(python3)
+BuildRequires:	pkgconfig(python)
 BuildRequires:	pkgconfig(gl)
 BuildRequires:	pkgconfig(glu)
 BuildRequires:	pkgconfig(glut)
-BuildRequires:	pkgconfig(python2)
 BuildRequires:	pkgconfig(x11)
 BuildRequires:	pkgconfig(xmu)
 BuildRequires:	pkgconfig(xi)
