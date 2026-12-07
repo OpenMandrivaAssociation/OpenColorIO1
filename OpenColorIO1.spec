@@ -17,6 +17,7 @@ Url:		https://opencolorio.org/
 Source0:        https://github.com/AcademySoftwareFoundation/OpenColorIO/archive/v%{version}/OpenColorIO-%{version}.tar.gz
 Patch0:		OpenColorIO-1.1.0-compile.patch
 Patch1:		OpenColorIO-1.1.1-toolchain.patch
+Patch2:		OpenColorIO-1.1.1-python-sysconfig.patch
 
 BuildRequires:	boost-devel
 BuildRequires:	cmake ninja

@@ -1,0 +1,36 @@
+--- a/share/cmake/OCIOMacros.cmake
++++ b/share/cmake/OCIOMacros.cmake
+@@ -153,9 +153,9 @@
+     # Get Python version
+     if(WIN32)
+         # Windows install path use the version without the dot
+-        set(version_cmd "from distutils import sysconfig; print(sysconfig.get_config_var('VERSION'))")
++        set(version_cmd "import sysconfig; print(sysconfig.get_config_var('VERSION'))")
+     else()
+-        set(version_cmd "from distutils import sysconfig; print(sysconfig.get_python_version())")
++        set(version_cmd "import sysconfig; print(sysconfig.get_python_version())")
+     endif()
+ 
+     execute_process(COMMAND ${PYTHON} -c "${version_cmd}"
+@@ -189,7 +189,7 @@
+ 
+ 
+     # Locate headers
+-    execute_process(COMMAND ${PYTHON} -c "from distutils import sysconfig; print(':'.join(set(sysconfig.get_config_var('INCLUDEPY').split())))"
++    execute_process(COMMAND ${PYTHON} -c "import sysconfig; print(':'.join(set(sysconfig.get_config_var('INCLUDEPY').split())))"
+         OUTPUT_VARIABLE PYTHON_INCLUDE_RAW
+         RESULT_VARIABLE PYTHON_RETURNVALUE
+         OUTPUT_STRIP_TRAILING_WHITESPACE
+@@ -205,9 +205,10 @@
+ 
+     if(WIN32)
+         # LIBPL does not exist on Windows, and no variable exist
+-        set(library_cmd "from distutils import sysconfig; print '%s/libs' % sysconfig.get_config_var('prefix')")
++        set(library_cmd "import sysconfig; print('%s/libs' % sysconfig.get_config_var('prefix'))")
+     else()
+-        set(library_cmd "from distutils import sysconfig; print(':'.join(set(sysconfig.get_config_var('LIBPL').split())))")
++        # LIBPL only has the static archive. The shared libpython is in LIBDIR.
++        set(library_cmd "import sysconfig; print(sysconfig.get_config_var('LIBDIR'))")
+     endif()
+ 
+     # Locate Python library
